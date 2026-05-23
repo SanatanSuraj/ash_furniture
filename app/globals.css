@@ -1,0 +1,135 @@
+/* Ashish Furniture — cinematic luxury palette */
+:root{
+  --ivory:#f6f1e8;
+  --ivory-2:#ece5d6;
+  --beige:#d9c8a8;
+  --beige-warm:#c4a878;
+  --walnut:#3d2918;
+  --walnut-2:#5a3e23;
+  --walnut-soft:#8a6a47;
+  --matte:#161311;
+  --matte-2:#0a0907;
+  --sun:#e8b865;
+  --sun-soft:#f3d699;
+  --marble:#efe9dd;
+  --hairline:rgba(61,41,24,.14);
+  --hairline-light:rgba(246,241,232,.14);
+  --glass-ivory:rgba(246,241,232,.62);
+  --glass-walnut:rgba(20,14,8,.42);
+  --shadow-soft:0 24px 60px -28px rgba(40,26,12,.45);
+  --shadow-deep:0 40px 100px -40px rgba(20,12,4,.7);
+  --r-card:22px;
+  --r-pill:999px;
+  --ease-cine:cubic-bezier(.16,.84,.3,1);
+  --ease-out:cubic-bezier(.25,.46,.45,.94);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--matte-2);color:var(--ivory);font-family:var(--font-sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+body{min-height:100vh}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+::selection{background:var(--sun);color:var(--matte)}
+
+/* Typographic helpers */
+.eyebrow{font-family:var(--font-sans);font-size:10.5px;letter-spacing:.32em;
+  text-transform:uppercase;font-weight:500;color:rgba(246,241,232,.55)}
+.eyebrow.dark{color:rgba(61,41,24,.55)}
+.display{font-family:var(--font-display);font-weight:400;letter-spacing:-.018em;
+  line-height:.96;font-feature-settings:"liga","dlig","ss01"}
+.display .ital{font-style:italic;font-weight:300}
+.support{font-size:15.5px;line-height:1.55;color:rgba(246,241,232,.62);max-width:46ch}
+.support.dark{color:rgba(61,41,24,.65)}
+
+/* Scene primitives */
+.scene{position:relative;width:100%;overflow:hidden}
+.scene-full{height:100vh;min-height:760px}
+.scene-canvas{position:absolute;inset:0;pointer-events:none}
+.scene-content{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;
+  justify-content:center;padding:0 clamp(24px,5vw,72px);max-width:1280px;margin:0 auto}
+
+/* Grain + ambient */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.vignette{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 80% at 50% 45%,transparent 40%,rgba(8,5,2,.55) 95%)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:var(--r-pill);
+  font-size:13px;font-weight:500;letter-spacing:.01em;transition:all .35s var(--ease-cine);
+  border:1px solid transparent;will-change:transform;cursor:pointer}
+.btn-primary{background:var(--ivory);color:var(--matte);
+  box-shadow:0 12px 40px -12px rgba(232,184,101,.5),inset 0 0 0 1px rgba(255,255,255,.7)}
+.btn-primary:hover{transform:translateY(-1px);background:#fff;
+  box-shadow:0 20px 60px -16px rgba(232,184,101,.65),inset 0 0 0 1px #fff}
+.btn-ghost{background:transparent;color:var(--ivory);border-color:rgba(246,241,232,.22);
+  backdrop-filter:blur(18px)}
+.btn-ghost:hover{border-color:rgba(246,241,232,.5);background:rgba(246,241,232,.06)}
+.btn .arrow{transition:transform .4s var(--ease-cine)}
+.btn:hover .arrow{transform:translateX(4px)}
+.btn-dark{background:var(--walnut);color:var(--ivory)}
+.btn-dark:hover{background:var(--matte);transform:translateY(-1px)}
+
+/* Glass cards */
+.glass{background:rgba(20,14,8,.32);backdrop-filter:blur(24px) saturate(140%);
+  -webkit-backdrop-filter:blur(24px) saturate(140%);
+  border:1px solid rgba(246,241,232,.12);border-radius:var(--r-card);
+  box-shadow:var(--shadow-deep)}
+.glass-light{background:rgba(246,241,232,.7);backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.55);color:var(--matte);border-radius:var(--r-card);
+  box-shadow:var(--shadow-soft)}
+
+/* Hairline divider */
+.hairline{height:1px;width:100%;background:linear-gradient(90deg,transparent,var(--hairline-light) 50%,transparent)}
+
+/* Copy scrim — backdrop behind text on busy scenes */
+.copy-scrim{
+  position:relative;
+  padding:32px 36px 36px;
+  border-radius:24px;
+  background:linear-gradient(135deg,rgba(10,8,5,.62) 0%,rgba(20,14,8,.42) 100%);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(246,241,232,.08);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.65);
+}
+.copy-scrim.light{
+  background:linear-gradient(135deg,rgba(246,241,232,.72) 0%,rgba(246,241,232,.55) 100%);
+  border-color:rgba(255,255,255,.5);
+  color:var(--walnut);
+  box-shadow:0 30px 80px -30px rgba(40,26,12,.4);
+}
+.copy-scrim.left-of-frame{
+  margin-left:-20px;
+}
+
+/* Showcase responsive layout */
+.showcase-grid{ min-width:0; }
+.showcase-grid > *{ min-width:0; }
+@media (max-width: 980px){
+  .showcase-grid{
+    grid-template-columns: 1fr !important;
+  }
+  .showcase-grid > *:nth-child(2){ order: -1; min-height: 420px; }
+}
+
+/* Hide image-slot empty state styling tweak */
+image-slot{display:block}
+
+/* Hero entrance keyframes (used by Hero component) */
+@keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nav-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shaft{from{opacity:.7;transform:translateX(0)}to{opacity:1;transform:translateX(20px)}}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes float-card{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes chip-float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@keyframes leaf-sway{from{transform:rotate(0deg)}to{transform:rotate(2deg)}}
+@keyframes cu-sway{from{transform:skewX(-.6deg) translateX(-2px)}to{transform:skewX(.8deg) translateX(3px)}}
+
+@media (max-width: 720px){
+  .scene-full{min-height:640px}
+}
